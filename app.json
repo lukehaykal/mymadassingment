@@ -1,0 +1,47 @@
+{
+  "expo": {
+    "name": "STEMM Lab",
+    "slug": "stemm-lab",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "scheme": "stemmlab",
+    "newArchEnabled": true,
+    "splash": {
+      "backgroundColor": "#1A2E80",
+      "resizeMode": "contain"
+    },
+    "assetBundlePatterns": ["**/*"],
+    "ios": {
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSMicrophoneUsageDescription": "STEMM Lab uses the microphone to measure sound levels in the Sound Pollution Hunter activity.",
+        "NSCameraUsageDescription": "STEMM Lab uses the camera so teams can record short videos of their experiments.",
+        "NSPhotoLibraryUsageDescription": "STEMM Lab lets teams attach videos of their experiments from the photo library.",
+        "NSLocationWhenInUseUsageDescription": "STEMM Lab tags activity results with your location so teams can map where experiments happened.",
+        "NSMotionUsageDescription": "STEMM Lab uses motion sensors to measure vibration and movement in several activities."
+      }
+    },
+    "android": {
+      "edgeToEdgeEnabled": true,
+      "permissions": [
+        "RECORD_AUDIO",
+        "CAMERA",
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "HIGH_SAMPLING_RATE_SENSORS"
+      ]
+    },
+    "plugins": [
+      "expo-sensors",
+      "expo-location",
+      "expo-image-picker",
+      [
+        "expo-av",
+        {
+          "microphonePermission": "STEMM Lab uses the microphone to measure sound levels."
+        }
+      ]
+    ]
+  }
+}
