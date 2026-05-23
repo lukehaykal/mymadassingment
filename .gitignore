@@ -16,3 +16,6 @@ npm-debug.*
 .env
 google-services.json
 GoogleService-Info.plist
+firebase.js
+.env
+.env*.local
