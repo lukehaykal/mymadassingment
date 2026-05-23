@@ -11,40 +11,127 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import firebase from 'firebase/compat/app';
+import 'firebase/compat/auth';
+import { createUserWithEmailAndPassword, signInWithEmailAndPassword } from "firebase/auth";
 
-import { TeamProvider, useTeam } from './src/context/TeamContext';
-import { colors } from './src/theme/theme';
-
-import StartupScreen from './src/screens/StartupScreen';
-import HomeScreen from './src/screens/HomeScreen';
-import LeaderboardScreen from './src/screens/LeaderboardScreen';
-import TeamScreen from './src/screens/TeamScreen';
-
-import ParachuteDropScreen from './src/screens/activities/ParachuteDropScreen';
-import SoundPollutionScreen from './src/screens/activities/SoundPollutionScreen';
-import HandFanScreen from './src/screens/activities/HandFanScreen';
-import EarthquakeScreen from './src/screens/activities/EarthquakeScreen';
-import PerformanceLabScreen from './src/screens/activities/PerformanceLabScreen';
-import ReactionBoardScreen from './src/screens/activities/ReactionBoardScreen';
-import BreathingPaceScreen from './src/screens/activities/BreathingPaceScreen';
+import { TeamProvider, useTeam } from '../context/TeamContext.js';
+import { colors } from '../theme/theme.js';
+import StartupScreen from '../screens/StartupScreen.js';
+import HomeScreen from '../screens/HomeScreen.js';
+import LeaderboardScreen from '../screens/LeaderboardScreen.js';
+import TeamScreen from '../screens/TeamScreen.js';
+import ParachuteDropScreen from '../screens/activities/ParachuteDropScreen.js';
+import SoundPollutionScreen from '../screens/activities/SoundPollutionScreen.js';
+import HandFanScreen from '../screens/activities/HandFanScreen.js';
+import EarthquakeScreen from '../screens/activities/EarthquakeScreen.js';
+import PerformanceLabScreen from '../screens/activities/PerformanceLabScreen.js';
+import ReactionBoardScreen from '../screens/activities/ReactionBoardScreen.js';
+import BreathingPaceScreen from '../screens/activities/BreathingPaceScreen.js';
 
 // Import the functions you need from the SDKs you need
-
 import { initializeApp } from "firebase/app";
-
 import { getAnalytics } from "firebase/analytics";
+import { getAuth } from "firebase/auth";
 
 // TODO: Add SDKs for Firebase products that you want to use
 
 // https://firebase.google.com/docs/web/setup#available-libraries
 
-import './firebase.js';
-const { firebaseConfig } = require('./firebase.js');
+import '../../firebase.js';
+const { firebaseConfig } = require('../../firebase.js');
 
 // Initialize Firebase
 const app = initializeApp(firebaseConfig);
 const analytics = getAnalytics(app);
 
+const auth = getAuth(app);
+
+
+function loginA() {
+  setEmail(email);
+  setPassword(password);
+  signInWithEmailAndPassword(auth, email, password)
+    .then((userCredential) => {
+      //Signed in
+      const user = userCredential.user;
+      debug("signinEmailPassword", "success", + user.email);
+      setloginout('login: ' + user.email);
+    })
+    .catch((error) => {
+      const errorCode = error.code;
+      const errorMessage = error.message;
+      setloginout('login unsuccessful');
+      debug("SignedInEmailPasssword: ", errorCode, " ", errorMessage);
+    });
+}
+
+debug("loginA", "login:", + email + "password:" + password);
+
+
+function createA() {
+  setEmail(email);
+  setPassword(pword);
+  setCreate('created');
+  createUserWithEmailAndPassword(auth, email, pword)
+signInWithEmailAndPassword(auth, email, password)
+    .then((userCredential) => {
+      //Signed in
+      const user = userCredential.user;
+      debug("CreateEmailPassword", "success", + user.email);
+      setloginout('Created + login : ' + user.email);
+    })
+    .catch((error) => {
+      const errorCode = error.code;
+      const errorMessage = error.message;
+      setloginout('create unsuccessful');
+      debug("CreateEmailPasssword: ", errorCode, " ", errorMessage);
+    });
+  debug("createA", "created:", + email + "password:" + password);
+}
+
+function logoutA() {
+  setEmail(email);
+  setPassword(pword);
+  debug("logoutA", "logout:", + email + "password:" + password);
+  signOut(auth);
+      then((userCredential) => {
+      //Signed in
+      const user = userCredential.user;
+      debug("SignoutEmailPassword", "success", + user.email);
+      setloginout('Signout + login : ' + user.email);
+    })
+    .catch((error) => {
+      const errorCode = error.code;
+      const errorMessage = error.message;
+      setloginout('signout unsuccessful');
+      debug("SignoutEmailPasssword: ", errorCode, " ", errorMessage);
+    });
+  debug("createA", "created:", + email + "password:" + password);
+}
+
+
+function deleteA() {
+  setEmail(email);
+  setPassword(pword);
+  deleteUser(auth.currentUser)
+      .then((userCredential) => {
+      //Signed in
+      debug("DeleteEmailPassword", "success", + user.email);
+      setloginout('Delete ' + user.email);
+    })
+    .catch((error) => {
+      const errorCode = error.code;
+      const errorMessage = error.message;
+      setloginout('Delete unsuccessful');
+      debug("DeleteEmailPasssword: ", errorCode, " ", errorMessage);
+    });
+
+  
+
+  debug("deleteA", "delete:", + email + "password:" + password);
+  
+}
 
 
 const Tab = createBottomTabNavigator();
